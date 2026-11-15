@@ -45,7 +45,10 @@ class DocumentationTests(unittest.TestCase):
         documents = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"),
                      *(ROOT / "releases").glob("*.md")]
         for document in documents:
-            for destination in re.findall(r"\]\(([^)]+)\)", document.read_text(encoding="utf-8")):
+            text = document.read_text(encoding="utf-8")
+            destinations = re.findall(r"\]\(([^)]+)\)", text)
+            destinations.extend(re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', text))
+            for destination in destinations:
                 with self.subTest(document=document.relative_to(ROOT), destination=destination):
                     link = urlsplit(destination)
                     if link.netloc:

@@ -43,5 +43,9 @@ For each release, add `releases\<version>.json`. The release workflow must use
 Keep notes to short player-visible changes and relevant known issues. No em
 dashes, test counts, verification details, internal jargon or completion claims.
 
-Do not commit game binaries, extracted shaders/models, saves, captures, tokens,
-local paths or build products. Open an issue before large architectural changes.
+Do not commit game binaries, extracted shaders/models, saves, raw capture dumps,
+tokens, local paths or build products. Curated in-game screenshots for the README
+belong in `docs/images/`; record their origin, source-image hash and edits in
+`docs/images/README.md`. Do not present older or experimental captures as current
+default gameplay. Game imagery is not covered by the MIT code license.
+Open an issue before large architectural changes.
